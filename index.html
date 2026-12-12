@@ -1,16 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <link rel="stylesheet" href="style.css">
- <title>Personal Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>TaskFlow Pro — Personal Dashboard</title>
 </head>
+
 <body>
   <div class="app-shell">
-   <header></header>
-   <aside></aside>
-   <main></main>
+    <header class="app-header">
+      <span class="logo">TaskFlow Pro</span>
+      <button class="user-btn" popovertarget="profile-popover">Меню</button>
+      <div id="profile-popover" popover>
+        <ul>
+          <li><a href="#">Настройки</a></li>
+          <li><a href="#">Выйти</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <aside class="app-sidebar"></aside>
+
+    <main class="app-main">
+      <div class="content-wrapper">
+        <!-- Панель фильтров -->
+        <div class="filters">
+          <label><input type="radio" name="filter" id="filter-all" checked> Все задачи</label>
+          <label><input type="radio" name="filter" id="filter-urgent"> 🔥 Срочные</label>
+          <label><input type="radio" name="filter" id="filter-bug"> 🐛 Баги</label>
+        </div>
+
+        <!-- Сетка задач -->
+        <div class="tasks-grid">
+          <div class="task-slot" data-priority="urgent">
+            <article class="task-card">
+              <h3>Перевести архитектуру стилей на каскадные слои @layer</h3>
+              <p>Убрать все !important из легаси-кода и разделить стили на слои reset, tokens и components.</p>
+              <footer class="task-footer">
+                <span class="badge">Срочно</span>
+                <label><input type="checkbox"> Готово</label>
+              </footer>
+            </article>
+          </div>
+
+          <div class="task-slot" data-priority="bug">
+            <article class="task-card">
+              <h3>Починить высоту на мобильном Safari</h3>
+              <p>Заменить 100vh на 100dvh.</p>
+              <footer class="task-footer">
+                <span class="badge">Баг</span>
+                <label><input type="checkbox"> Готово</label>
+              </footer>
+            </article>
+          </div>
+
+          <div class="task-slot" data-priority="urgent">
+            <article class="task-card">
+              <h3>Оптимизировать рендер длинного списка</h3>
+              <p>Внедрить content-visibility: auto для нижней секции логов активности.</p>
+              <footer class="task-footer">
+                <span class="badge">Срочно</span>
+                <label><input type="checkbox"> Готово</label>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div><!-- /.content-wrapper -->
+    </main>
   </div><!-- /.app-shell -->
 </body>
+
 </html>
