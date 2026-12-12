@@ -161,6 +161,7 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
   }
+  
 
   .task-card {
     padding: 1.25rem;
@@ -197,4 +198,17 @@
      2. Выравнивание строк через subgrid (.task-slot и .task-card)
      3. Адаптация карточки через container-type и @container
   */
+
+ 
+
+  .task-slot {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
+   .task-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
 }
