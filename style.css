@@ -48,9 +48,18 @@
       color-scheme: dark;
     }
   }
+
+  @property --progress {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+  }
 }
 
 @layer layout {
+  .app-main {
+    scroll-behavior: smooth;
+  }
   .app-shell {
     block-size: 100dvh;
     display: grid;
@@ -60,6 +69,7 @@
       "header header"
       "aside main";
     overflow: hidden;
+    
   }
 
   .app-header {
@@ -90,7 +100,7 @@
     padding-inline: 2rem;
     padding-block: 1.5rem;
     gap: 20px;
-    min-inline-size: 0
+    min-inline-size: 0;
   }
 }
 
@@ -180,7 +190,7 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
     container-type: inline-size;
-      container-name: card-box;
+    container-name: card-box;
   }
 
   .task-card {
@@ -222,8 +232,6 @@
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 3;
-
-  
 
     &:has(input:checked) {
       background: var(--accent-soft);
@@ -560,5 +568,86 @@
   option:checked {
     background-color: var(--accent-soft);
     font-weight: 600;
+  }
+  .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    & .nav-link {
+      padding: 0.625rem 0.875rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition:
+        background 0.2s,
+        color 0.2s;
+
+      &:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+    }
+  }
+
+  .sprint-widget {
+    padding: 1.25rem;
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+
+    & h3 {
+      font-size: 0.95rem;
+    }
+
+    & p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  }
+  @keyframes fill-sprint { to { --progress: 68%; } }
+  .progress-ring {
+    inline-size: 110px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    aspect-ratio: 1;
+    background: conic-gradient(var(--accent) var(--progress), var(--border-color) 0);
+    animation: fill-sprint 1s ease-out forwards;
+
+    /* Внутренний круг, превращающий pie-chart в кольцо (donut) */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      background: var(--bg-app);
+      border-radius: 50%;
+    }
+
+    & span {
+      position: relative;
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  #section-tasks, #section-settings, #section-logs {
+    scroll-margin-block-start: 1.5rem;
   }
 }
