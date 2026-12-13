@@ -12,6 +12,7 @@
   <div class="app-shell">
     <header class="app-header">
       <span class="logo">TaskFlow Pro</span>
+
       <button class="user-btn" popovertarget="profile-popover">Меню</button>
       <div id="profile-popover" popover>
         <ul>
@@ -21,7 +22,10 @@
       </div>
     </header>
 
-    <aside class="app-sidebar"></aside>
+    <aside class="app-sidebar">
+      <button type="button" class="btn-primary" id="open-task-modal">+ Новая задача</button>
+
+    </aside>
 
     <main class="app-main">
       <div class="content-wrapper">
@@ -67,9 +71,98 @@
             </article>
           </div>
         </div>
+
+        <!-- Секция настроек (Эксклюзивный аккордеон) -->
+        <section class="settings-section">
+          <h2>Настройки рабочего пространства</h2>
+
+          <details class="accordion-item" name="workspace-settings" open>
+            <summary>Уведомления и SLA</summary>
+            <div class="accordion-content">
+              <p>Автоматически эскалировать задачи с тегом «Срочно», если они не взяты в работу в течение 2 часов.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Права доступа команды</summary>
+            <div class="accordion-content">
+              <p>Только администраторы проекта могут архивировать завершённые спринты и менять приоритеты.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>Автоматически закрывать карточки при упоминании ID задачи в коммите или Pull Request.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Секция логов (Оптимизация рендера) -->
+        <section class="logs-section">
+          <h2>Журнал активности (100+ записей)</h2>
+          <div class="logs-list">
+            <div class="log-item">
+              <span>14:02</span>
+              <p>Пользователь обновил статус задачи «Перевести архитектуру стилей на каскадные слои @layer»</p>
+            </div>
+            <div class="log-item">
+              <span>14:02</span>
+              <p>Пользователь обновил статус задачи «Перевести архитектуру стилей на каскадные слои @layer»</p>
+            </div>
+            <div class="log-item">
+              <span>14:02</span>
+              <p>Пользователь обновил статус задачи «Перевести архитектуру стилей на каскадные слои @layer»</p>
+            </div>
+          </div>
+        </section>
+
       </div><!-- /.content-wrapper -->
     </main>
   </div><!-- /.app-shell -->
+
+  <dialog id="task-dialog" class="task-dialog" closedby="any">
+    <form method="dialog" class="task-form">
+      <header class="dialog-header">
+        <h2>Создать новую задачу</h2>
+        <button type="submit" formnovalidate class="btn-close" aria-label="Закрыть">✕</button>
+      </header>
+
+      <div class="form-group">
+        <label for="task-title">Название задачи *</label>
+        <input type="text" id="task-title" name="title" required minlength="4" placeholder="Например: Настроить CI/CD">
+        <span class="error-msg">Введите минимум 4 символа</span>
+      </div>
+
+      <div class="form-group">
+        <label for="task-email">Email ответственного *</label>
+        <input type="email" id="task-email" name="email" required placeholder="dev@taskflow.io">
+        <span class="error-msg">Укажите корректный рабочий email</span>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="submit" formnovalidate class="btn-secondary">Отмена</button>
+        <button type="submit" class="btn-primary">Сохранить задачу</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('task-dialog');
+    const appShell = document.querySelector('.app-shell');
+    const openBtn = document.getElementById('open-task-modal');
+
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      appShell.inert = true;
+    });
+
+    dialog.addEventListener('close', () => {
+      appShell.inert = false; 
+    });
+  </script>
+
+
 </body>
 
 </html>
