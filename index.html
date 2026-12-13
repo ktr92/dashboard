@@ -13,7 +13,16 @@
     <header class="app-header">
       <span class="logo">TaskFlow Pro</span>
 
-      <button class="user-btn" popovertarget="profile-popover">Меню</button>
+      <div>
+        <select id="theme-select" class="theme-select" aria-label="Тема оформления">
+          <option value="light">☀️ Светлая</option>
+          <option value="dark">🌙 Тёмная</option>
+          <option value="system">💻 Системная</option>
+        </select>
+        <button class="user-btn" popovertarget="profile-popover">Меню</button>
+      </div>
+
+
       <div id="profile-popover" popover>
         <ul>
           <li><a href="#">Настройки</a></li>
@@ -135,6 +144,12 @@
       </div>
 
       <div class="form-group">
+        <label for="task-desc">Описание задачи</label>
+        <textarea id="task-desc" name="description"
+          placeholder="Детали задачи (поле само растёт по высоте)..."></textarea>
+      </div>
+
+      <div class="form-group">
         <label for="task-email">Email ответственного *</label>
         <input type="email" id="task-email" name="email" required placeholder="dev@taskflow.io">
         <span class="error-msg">Укажите корректный рабочий email</span>
@@ -158,7 +173,7 @@
     });
 
     dialog.addEventListener('close', () => {
-      appShell.inert = false; 
+      appShell.inert = false;
     });
   </script>
 

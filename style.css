@@ -27,16 +27,26 @@
 
 @layer tokens {
   :root {
-    --bg-app: #f8fafc; /* Светлый холодный фон рабочей области */
-    --bg-surface: #ffffff; /* Чистый белый фон карточек, шапки и сайдбара */
-    --border-color: #e2e8f0; /* Мягкие деликатные границы */
-    --text-main: #0f172a; /* Глубокий тёмно-синий (почти чёрный) текст */
-    --text-muted: #64748b; /* Приглушённый серый для описаний */
-    --accent: #2563eb; /* Насыщенный синий акцент */
-    --accent-soft: #eff6ff; /* Лёгкая голубая подложка для тегов и ховеров */
+    --bg-app: light-dark(#f8fafc, #0f172a);
+    --bg-surface: light-dark(#ffffff, #1e293b);
+    --border-color: light-dark(#e2e8f0, #334155);
+    --text-main: light-dark(#0f172a, #f8fafc);
+    --text-muted: light-dark(#64748b, #94a3b8);
+    --accent-soft: light-dark(#eff6ff, #1e3a8a);
+    --accent: light-dark(#2563eb, #60a5fa);
+
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
     --radius: 0.75rem;
+
     interpolate-size: allow-keywords;
+
+    color-scheme: light dark;
+    &:has(.theme-select option[value="light"]:checked) {
+      color-scheme: light;
+    }
+    &:has(.theme-select option[value="dark"]:checked) {
+      color-scheme: dark;
+    }
   }
 }
 
@@ -44,7 +54,7 @@
   .app-shell {
     block-size: 100dvh;
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "header header"
@@ -80,6 +90,7 @@
     padding-inline: 2rem;
     padding-block: 1.5rem;
     gap: 20px;
+    min-inline-size: 0
   }
 }
 
@@ -166,8 +177,10 @@
 
   .tasks-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
+    container-type: inline-size;
+      container-name: card-box;
   }
 
   .task-card {
@@ -204,13 +217,13 @@
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 3;
-    container-type: inline-size;
-    container-name: card-box;
   }
   .task-card {
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 3;
+
+  
 
     &:has(input:checked) {
       background: var(--accent-soft);
@@ -221,7 +234,7 @@
     }
   }
 
-  @container card-box (width <= 350px) {
+  @container card-box (width <= 650px) {
     h3 {
       font-size: clamp(1rem, 4cqw, 1.25rem);
     }
@@ -394,7 +407,7 @@
 
     &::backdrop {
       background: rgb(15 23 42 / 0.45);
-      backdrop-filter: blur(1px)
+      backdrop-filter: blur(1px);
     }
   }
 
@@ -450,9 +463,102 @@
     border-color: #dc2626;
   }
   .form-group:has(input:user-invalid) .error-msg {
-    display: block
+    display: block;
   }
   .app-shell[inert] {
-    opacity: 0.85; transition: opacity 0.2s;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .task-dialog {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      overlay 0.25s ease allow-discrete,
+      display 0.25s ease allow-discrete;
+
+    &::backdrop {
+      opacity: 0;
+      transition:
+        opacity 0.25s ease,
+        overlay 0.25s ease allow-discrete,
+        display 0.25s ease allow-discrete;
+    }
+
+    &[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+
+      &::backdrop {
+        opacity: 1;
+      }
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+
+        &::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .app-header {
+    & .user-btn {
+      anchor-name: --user-menu-btn;
+    }
+
+    & [popover] {
+      position-anchor: --user-menu-btn;
+      inset: unset;
+      inset-block-start: anchor(bottom);
+      inset-inline-end: anchor(right);
+      margin-block-start: 0.5rem;
+    }
+  }
+
+  textarea {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    font: inherit;
+    resize: none;
+    min-inline-size: 100%;
+    field-sizing: content;
+    min-block-size: 3lh;
+    max-block-size: 10lh;
+  }
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-surface);
+  }
+  select::picker(select) {
+    margin-block-start: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-surface);
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
+  }
+  option {
+    padding: 0.5rem 0.75rem;
+  }
+
+  option:hover {
+    background-color: var(--border-color);
+    cursor: pointer;
+  }
+
+  option:checked {
+    background-color: var(--accent-soft);
+    font-weight: 600;
   }
 }
