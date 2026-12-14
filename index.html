@@ -1,196 +1,181 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>TaskFlow Pro — Personal Dashboard</title>
-  </head>
 
-  <body>
-    <div class="app-shell">
-      <header class="app-header">
-        <span class="logo">TaskFlow Pro</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>TaskFlow Pro — Personal Dashboard</title>
+</head>
 
-        <div>
-          <select
-            id="theme-select"
-            class="theme-select"
-            aria-label="Тема оформления"
-          >
-            <option value="light">☀️ Светлая</option>
-            <option value="dark">🌙 Тёмная</option>
-            <option value="system">💻 Системная</option>
-          </select>
-          <button class="user-btn" popovertarget="profile-popover">Меню</button>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <span class="logo">TaskFlow Pro</span>
+
+        <select id="theme-select" class="theme-select" aria-label="Тема оформления">
+          <option value="light">☀️ Светлая</option>
+          <option value="dark">🌙 Тёмная</option>
+          <option value="system">💻 Системная</option>
+        </select>
+        <button class="user-btn" popovertarget="profile-popover">Меню</button>
+
+      <div id="profile-popover" popover>
+        <ul>
+          <li><a href="#">Настройки</a></li>
+          <li><a href="#">Выйти</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <aside class="app-sidebar">
+      <button type="button" class="btn-primary" id="open-task-modal">
+        + Новая задача
+      </button>
+      <nav class="sidebar-nav" aria-label="Разделы дашборда">
+        <a href="#section-tasks" class="nav-link">📋 Задачи спринта</a>
+        <a href="#section-settings" class="nav-link">⚙️ Настройки</a>
+        <a href="#section-logs" class="nav-link">🕒 Журнал логов</a>
+      </nav>
+
+      <div class="sprint-widget">
+        <h3>Прогресс спринта</h3>
+        <div class="progress-ring" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+          <span>68%</span>
+        </div>
+        <p>17 из 25 задач выполнено</p>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <div class="content-wrapper">
+        <!-- Панель фильтров -->
+        <div class="filters">
+          <label><input type="radio" name="filter" id="filter-all" checked /> Все
+            задачи</label>
+          <label><input type="radio" name="filter" id="filter-urgent" /> 🔥
+            Срочные</label>
+          <label><input type="radio" name="filter" id="filter-bug" /> 🐛
+            Баги</label>
         </div>
 
-        <div id="profile-popover" popover>
-          <ul>
-            <li><a href="#">Настройки</a></li>
-            <li><a href="#">Выйти</a></li>
-          </ul>
+        <!-- Сетка задач -->
+        <div class="tasks-grid" id="section-tasks">
+          <div class="task-slot" data-priority="urgent">
+            <article class="task-card">
+              <h3 data-estimate="2ч">Перевести архитектуру стилей на каскадные слои @layer</h3>
+              <p>
+                Убрать все !important из легаси-кода и разделить стили на слои
+                reset, tokens и components. Убрать все !important из легаси-кода и разделить стили на слои
+                reset, tokens и components.
+              </p>
+              <footer class="task-footer">
+                <span class="badge">Срочно</span>
+                <time datetime="2026-12-15">до 15 дек</time>
+                <label><input type="checkbox" /> Готово</label>
+              </footer>
+            </article>
+          </div>
+
+          <div class="task-slot" data-priority="bug">
+            <article class="task-card">
+              <h3>Починить высоту на мобильном Safari</h3>
+              <p>Заменить 100vh на 100dvh.</p>
+              <footer class="task-footer">
+                <span class="badge">Баг</span>
+                <label><input type="checkbox" /> Готово</label>
+              </footer>
+            </article>
+          </div>
+
+          <div class="task-slot" data-priority="urgent">
+            <article class="task-card">
+              <h3>Оптимизировать рендер длинного списка</h3>
+              <p>
+                Внедрить content-visibility: auto для нижней секции логов
+                активности.
+              </p>
+              <footer class="task-footer">
+                <span class="badge">Срочно</span>
+                <label><input type="checkbox" /> Готово</label>
+              </footer>
+            </article>
+          </div>
         </div>
-      </header>
 
-      <aside class="app-sidebar">
-        <button type="button" class="btn-primary" id="open-task-modal">
-          + Новая задача
-        </button>
-        <nav class="sidebar-nav" aria-label="Разделы дашборда">
-          <a href="#section-tasks" class="nav-link">📋 Задачи спринта</a>
-          <a href="#section-settings" class="nav-link">⚙️ Настройки</a>
-          <a href="#section-logs" class="nav-link">🕒 Журнал логов</a>
-        </nav>
+        <!-- Секция настроек (Эксклюзивный аккордеон) -->
+        <section class="settings-section" id="section-settings">
+          <h2>Настройки рабочего пространства</h2>
 
-        <div class="sprint-widget">
-          <h3>Прогресс спринта</h3>
-          <div
-            class="progress-ring"
-            role="progressbar"
-            aria-valuenow="68"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <span>68%</span>
-          </div>
-          <p>17 из 25 задач выполнено</p>
-        </div>
-      </aside>
-
-      <main class="app-main">
-        <div class="content-wrapper">
-          <!-- Панель фильтров -->
-          <div class="filters">
-            <label
-              ><input type="radio" name="filter" id="filter-all" checked /> Все
-              задачи</label
-            >
-            <label
-              ><input type="radio" name="filter" id="filter-urgent" /> 🔥
-              Срочные</label
-            >
-            <label
-              ><input type="radio" name="filter" id="filter-bug" /> 🐛
-              Баги</label
-            >
-          </div>
-
-          <!-- Сетка задач -->
-          <div class="tasks-grid" id="section-tasks">
-            <div class="task-slot" data-priority="urgent">
-              <article class="task-card">
-                <h3>Перевести архитектуру стилей на каскадные слои @layer</h3>
-                <p>
-                  Убрать все !important из легаси-кода и разделить стили на слои
-                  reset, tokens и components.
-                </p>
-                <footer class="task-footer">
-                  <span class="badge">Срочно</span>
-                  <label><input type="checkbox" /> Готово</label>
-                </footer>
-              </article>
+          <details class="accordion-item" name="workspace-settings" open>
+            <summary>Уведомления и SLA</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически эскалировать задачи с тегом «Срочно», если они
+                не взяты в работу в течение 2 часов.
+              </p>
             </div>
+          </details>
 
-            <div class="task-slot" data-priority="bug">
-              <article class="task-card">
-                <h3>Починить высоту на мобильном Safari</h3>
-                <p>Заменить 100vh на 100dvh.</p>
-                <footer class="task-footer">
-                  <span class="badge">Баг</span>
-                  <label><input type="checkbox" /> Готово</label>
-                </footer>
-              </article>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Права доступа команды</summary>
+            <div class="accordion-content">
+              <p>
+                Только администраторы проекта могут архивировать завершённые
+                спринты и менять приоритеты.
+              </p>
             </div>
+          </details>
 
-            <div class="task-slot" data-priority="urgent">
-              <article class="task-card">
-                <h3>Оптимизировать рендер длинного списка</h3>
-                <p>
-                  Внедрить content-visibility: auto для нижней секции логов
-                  активности.
-                </p>
-                <footer class="task-footer">
-                  <span class="badge">Срочно</span>
-                  <label><input type="checkbox" /> Готово</label>
-                </footer>
-              </article>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически закрывать карточки при упоминании ID задачи в
+                коммите или Pull Request.
+              </p>
             </div>
-          </div>
-
-          <!-- Секция настроек (Эксклюзивный аккордеон) -->
-          <section class="settings-section" id="section-settings">
-            <h2>Настройки рабочего пространства</h2>
-
-            <details class="accordion-item" name="workspace-settings" open>
-              <summary>Уведомления и SLA</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически эскалировать задачи с тегом «Срочно», если они
-                  не взяты в работу в течение 2 часов.
-                </p>
-              </div>
-            </details>
-
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Права доступа команды</summary>
-              <div class="accordion-content">
-                <p>
-                  Только администраторы проекта могут архивировать завершённые
-                  спринты и менять приоритеты.
-                </p>
-              </div>
-            </details>
-
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Интеграция с Git</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически закрывать карточки при упоминании ID задачи в
-                  коммите или Pull Request.
-                </p>
-              </div>
-            </details>
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Интеграция с Git</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически закрывать карточки при упоминании ID задачи в
-                  коммите или Pull Request.
-                </p>
-              </div>
-            </details>
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Интеграция с Git</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически закрывать карточки при упоминании ID задачи в
-                  коммите или Pull Request.
-                </p>
-              </div>
-            </details>
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Интеграция с Git</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически закрывать карточки при упоминании ID задачи в
-                  коммите или Pull Request.
-                </p>
-              </div>
-            </details>
-            <details class="accordion-item" name="workspace-settings">
-              <summary>Интеграция с Git</summary>
-              <div class="accordion-content">
-                <p>
-                  Автоматически закрывать карточки при упоминании ID задачи в
-                  коммите или Pull Request.
-                </p>
-              </div>
-            </details>
-          </section>
+          </details>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически закрывать карточки при упоминании ID задачи в
+                коммите или Pull Request.
+              </p>
+            </div>
+          </details>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически закрывать карточки при упоминании ID задачи в
+                коммите или Pull Request.
+              </p>
+            </div>
+          </details>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически закрывать карточки при упоминании ID задачи в
+                коммите или Pull Request.
+              </p>
+            </div>
+          </details>
+          <details class="accordion-item" name="workspace-settings">
+            <summary>Интеграция с Git</summary>
+            <div class="accordion-content">
+              <p>
+                Автоматически закрывать карточки при упоминании ID задачи в
+                коммите или Pull Request.
+              </p>
+            </div>
+          </details>
+        </section>
 
         <!-- Секция логов (Оптимизация рендера) -->
-        <section class="logs-section">
+        <section class="section-logs">
           <h2>Журнал активности (100+ записей)</h2>
           <div class="scroll-progress"></div>
           <div class="logs-list">
@@ -274,83 +259,75 @@
               <span>14:02</span>
               <p>Пользователь обновил статус задачи «Перевести архитектуру стилей на каскадные слои @layer»</p>
             </div>
-          </section>
-        </div>
-        <!-- /.content-wrapper -->
-      </main>
-    </div>
-    <!-- /.app-shell -->
+        </section>
+      </div>
+      <!-- /.content-wrapper -->
+    </main>
+  </div>
+  <!-- /.app-shell -->
 
-    <dialog id="task-dialog" class="task-dialog" closedby="any">
-      <form method="dialog" class="task-form">
-        <header class="dialog-header">
-          <h2>Создать новую задачу</h2>
-          <button
-            type="submit"
-            formnovalidate
-            class="btn-close"
-            aria-label="Закрыть"
-          >
-            ✕
-          </button>
-        </header>
+  <dialog id="task-dialog" class="task-dialog" closedby="any">
+    <form method="dialog" class="task-form">
+      <header class="dialog-header">
+        <h2>Создать новую задачу</h2>
+        <button type="submit" formnovalidate class="btn-close" aria-label="Закрыть">
+          ✕
+        </button>
+      </header>
 
-        <div class="form-group">
-          <label for="task-title">Название задачи *</label>
-          <input
-            type="text"
-            id="task-title"
-            name="title"
-            required
-            minlength="4"
-            placeholder="Например: Настроить CI/CD"
-          />
-          <span class="error-msg">Введите минимум 4 символа</span>
-        </div>
+      <div class="form-group">
+        <label for="task-title">Название задачи *</label>
+        <input type="text" id="task-title" name="title" required minlength="4"
+          placeholder="Например: Настроить CI/CD" />
+        <span class="error-msg">Введите минимум 4 символа</span>
+      </div>
 
-        <div class="form-group">
-          <label for="task-desc">Описание задачи</label>
-          <textarea
-            id="task-desc"
-            name="description"
-            placeholder="Детали задачи (поле само растёт по высоте)..."
-          ></textarea>
-        </div>
+      <div class="form-group">
+        <label for="task-desc">Описание задачи</label>
+        <textarea id="task-desc" name="description"
+          placeholder="Детали задачи (поле само растёт по высоте)..."></textarea>
+      </div>
 
-        <div class="form-group">
-          <label for="task-email">Email ответственного *</label>
-          <input
-            type="email"
-            id="task-email"
-            name="email"
-            required
-            placeholder="dev@taskflow.io"
-          />
-          <span class="error-msg">Укажите корректный рабочий email</span>
-        </div>
+      <div class="form-group">
+        <label for="task-email">Email ответственного *</label>
+        <input type="email" id="task-email" name="email" required placeholder="dev@taskflow.io" />
+        <span class="error-msg">Укажите корректный рабочий email</span>
+      </div>
 
-        <footer class="dialog-footer">
-          <button type="submit" formnovalidate class="btn-secondary">
-            Отмена
-          </button>
-          <button type="submit" class="btn-primary">Сохранить задачу</button>
-        </footer>
-      </form>
-    </dialog>
+      <div class="form-group">
+        <label for="task-tag">Тег спринта</label>
+        <input type="text" id="task-tag" name="tag" list="sprint-tags" placeholder="Выберите или введите тег...">
+        <datalist id="sprint-tags">
+          <option value="CSS Architecture"></option>
+          <option value="Performance"></option>
+          <option value="Accessibility (A11y)"></option>
+          <option value="UI / UX"></option>
+        </datalist>
+      </div>
 
-    <script>
-      const dialog = document.getElementById("task-dialog");
-      const appShell = document.querySelector(".app-shell");
-      const openBtn = document.getElementById("open-task-modal");
+      <footer class="dialog-footer">
+        <button type="submit" formnovalidate class="btn-secondary">
+          Отмена
+        </button>
+        <button type="submit" class="btn-primary">Сохранить задачу</button>
+      </footer>
+    </form>
+  </dialog>
 
-      openBtn.addEventListener("click", () => {
-        dialog.showModal();
-        appShell.inert = true;
-      });
+  <script>
+    const dialog = document.getElementById("task-dialog");
+    const appShell = document.querySelector(".app-shell");
+    const openBtn = document.getElementById("open-task-modal");
 
-      dialog.addEventListener("close", () => {
-        appShell.inert = false;
-      });
-    </script>
-  </body>
+    openBtn.addEventListener("click", () => {
+      dialog.showModal();
+      appShell.inert = true;
+    });
+
+    dialog.addEventListener("close", () => {
+      appShell.inert = false;
+    });
+  </script>
+</body>
+
 </html>

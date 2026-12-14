@@ -69,7 +69,10 @@
       "header header"
       "aside main";
     overflow: hidden;
-    
+  }
+  .app-shell[inert] {
+    opacity: 0.85;
+    transition: opacity 0.2s;
   }
 
   .app-header {
@@ -81,6 +84,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.5rem;
+    position: relative;
   }
 
   .app-sidebar {
@@ -88,6 +93,10 @@
     background-color: var(--bg-surface);
     border-inline-end: 1px solid var(--border-color);
     padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
   }
 
   .app-main {
@@ -102,12 +111,20 @@
     gap: 20px;
     min-inline-size: 0;
   }
+
+  @media (width <= 768px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "header" "main";
+    }
+    .app-sidebar {
+      display: none;
+    }
+  }
 }
 
 @layer components {
   .app-header {
-    position: relative;
-
     & .logo {
       font-weight: 700;
       font-size: 1.25rem;
@@ -408,7 +425,7 @@
     transition: background 0.2s;
 
     &:hover {
-      background: #1d4ed8;
+      background: color-mix(in oklch, var(--accent) 85%, black);
     }
   }
 
@@ -426,22 +443,6 @@
     font-size: 1.2rem;
     cursor: pointer;
     color: var(--text-muted, #475569);
-  }
-
-  .task-dialog {
-    margin: auto;
-    border: 1px solid var(--border-subtle, #e2e8f0);
-    border-radius: 16px;
-    padding: 0;
-    inline-size: min(90vw, 460px);
-    background: var(--bg-surface, #ffffff);
-    color: var(--text-main, #0f172a);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
-
-    &::backdrop {
-      background: rgb(15 23 42 / 0.45);
-      backdrop-filter: blur(1px);
-    }
   }
 
   .task-form {
@@ -498,20 +499,30 @@
   .form-group:has(input:user-invalid) .error-msg {
     display: block;
   }
-  .app-shell[inert] {
-    opacity: 0.85;
-    transition: opacity 0.2s;
-  }
+
   .task-dialog {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    translate: 0 12px;
+    scale: 0.98;
     transition:
       opacity 0.25s ease,
-      transform 0.25s ease,
+      translate 0.25s ease,
+      scale 0.25s ease,
       overlay 0.25s ease allow-discrete,
       display 0.25s ease allow-discrete;
 
+    margin: auto;
+    border: 1px solid var(--border-subtle, #e2e8f0);
+    border-radius: 16px;
+    padding: 0;
+    inline-size: min(90vw, 460px);
+    background: var(--bg-surface, #ffffff);
+    color: var(--text-main, #0f172a);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
     &::backdrop {
+      background: rgb(15 23 42 / 0.45);
+      backdrop-filter: blur(1px);
       opacity: 0;
       transition:
         opacity 0.25s ease,
@@ -521,7 +532,8 @@
 
     &[open] {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      translate: 0 0;
+      scale: 1;
 
       &::backdrop {
         opacity: 1;
@@ -529,7 +541,8 @@
 
       @starting-style {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
+        translate: 0 12px;
+        scale: 0.98;
 
         &::backdrop {
           opacity: 0;
@@ -594,12 +607,6 @@
     background-color: var(--accent-soft);
     font-weight: 600;
   }
-  .app-sidebar {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
 
   .sidebar-nav {
     display: flex;
@@ -644,7 +651,11 @@
       color: var(--text-muted);
     }
   }
-  @keyframes fill-sprint { to { --progress: 68%; } }
+  @keyframes fill-sprint {
+    to {
+      --progress: 68%;
+    }
+  }
   .progress-ring {
     inline-size: 110px;
     border-radius: 50%;
@@ -652,7 +663,10 @@
     place-items: center;
     position: relative;
     aspect-ratio: 1;
-    background: conic-gradient(var(--accent) var(--progress), var(--border-color) 0);
+    background: conic-gradient(
+      var(--accent) var(--progress),
+      var(--border-color) 0
+    );
     animation: fill-sprint 1s ease-out forwards;
 
     /* Внутренний круг, превращающий pie-chart в кольцо (donut) */
@@ -672,11 +686,84 @@
     }
   }
 
-  #section-tasks, #section-settings, #section-logs {
+  #section-tasks,
+  #section-settings,
+  #section-logs {
     scroll-margin-block-start: 1.5rem;
   }
 
   input[type="checkbox"] {
     accent-color: var(--accent);
+  }
+
+  .task-card h3[data-estimate]::before {
+    content: "⏱ " attr(data-estimate);
+    display: inline-block;
+    margin-block-end: 0.4rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+
+  .task-card h3[data-estimate] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .task-footer time {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tasks-grid:empty::before {
+    content: "Задач пока нет — нажмите «+ Новая задача»";
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+  .tasks-grid {
+    margin-block: 0.5rem;
+    counter-reset: task-num;
+    isolation: isolate;
+  }
+
+  .task-slot:not(:has(input[type="checkbox"]:checked)) {
+    counter-increment: task-num;
+  }
+  .task-slot:not(:has(input[type="checkbox"]:checked)) .badge::before {
+    content: "#" counter(task-num) " · ";
+  }
+  .filters {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: start;
+    z-index: 5;
+    background: var(--bg-app);
+    margin-block: -1.5rem;
+    padding-block: 1.5rem 1rem;
+  }
+  .theme-select {
+    margin-inline-start: auto;
+  }
+
+  .task-card .badge {
+    filter: drop-shadow(0 2px 4px rgb(37 99 235 / 0.18));
   }
 }
